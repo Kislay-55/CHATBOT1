@@ -1,0 +1,25 @@
+import language_tool_python
+
+def autocorrect_bot():
+    tool = language_tool_python.LanguageTool('en-GB')  # British English
+    print("🤖 Hello! I'm your autocorrection bot. Type something with mistakes (or type 'exit' to quit):")
+
+    while True:
+        user_input = input("You: ")
+
+        if user_input.lower() == "exit":
+            print("Bot: Goodbye! 👋")
+            break
+
+        matches = tool.check(user_input)
+
+        if not matches:
+            print("Bot: Looks perfect! ✅")
+        else:
+            print("Bot: I found some suggestions:")
+            for match in matches:
+                print(f"- {match.message}")
+                if match.replacements:
+                    print(f"  Suggestion: {match.replacements}")
+
+autocorrect_bot()
